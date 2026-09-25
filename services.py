@@ -9,7 +9,6 @@ def get_exchange_rate(base_currency: str, target_currency: str) -> float | None:
     url = f"{BASE_URL}/pair/{base_currency.upper()}/{target_currency.upper()}"
 
     try:
-        # Убедись, что тут написано requests (с буквой s)
         response = requests.get(url)
         data = response.json()
 
@@ -31,3 +30,17 @@ def convert_currency(
     if rate:
         return amount * rate
     return None
+
+
+def get_popular_rates(base_currency: str = "USD") -> dict | None:
+    """Получает курсы популярных валют относительно базовой."""
+    popular_currencies = ["EUR", "RUB", "GBP", "JPY", "CNY"]
+    rates = {}
+
+    for target in popular_currencies:
+        if target != base_currency.upper():
+            rate = get_exchange_rate(base_currency, target)
+            if rate:
+                rates[target] = rate
+
+    return rates if rates else None
